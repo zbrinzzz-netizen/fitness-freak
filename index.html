@@ -3,84 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fitness Accountability Coach AI</title>
+  <title>Fitness Robot Coach</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
 
     body {
       min-height: 100vh;
-      background: linear-gradient(135deg, #1f2937, #111827);
+      background: linear-gradient(135deg, #0f172a, #111827, #1f2937);
       color: #fff;
       padding: 20px;
     }
 
     .container {
-      max-width: 1000px;
+      max-width: 1100px;
       margin: 0 auto;
-      background: #0f172a;
-      border: 1px solid #243041;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid #334155;
       border-radius: 20px;
       padding: 24px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
     }
 
-    .header {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .header h1 {
-      font-size: 2.2rem;
-      color: #22c55e;
-      margin-bottom: 8px;
-    }
-
-    .header p {
-      color: #cbd5e1;
-    }
-
-    .robot-box {
-      background: #111827;
-      border: 1px solid #334155;
-      border-left: 6px solid #22c55e;
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 20px;
-    }
-
-    .robot-box h3 {
-      color: #22c55e;
-      margin-bottom: 8px;
-    }
-
-    .robot-box p {
-      color: #e2e8f0;
-      line-height: 1.6;
-      font-size: 1.05rem;
-    }
+    .header { text-align: center; margin-bottom: 20px; }
+    .header h1 { color: #22c55e; font-size: 2.3rem; margin-bottom: 8px; }
+    .header p { color: #cbd5e1; }
 
     .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 18px;
+      margin-top: 18px;
     }
 
     .card {
       background: #111827;
       border: 1px solid #334155;
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 18px;
     }
 
-    .card h2 {
-      color: #22c55e;
-      margin-bottom: 12px;
-    }
+    h2 { color: #22c55e; margin-bottom: 12px; }
 
     label {
       display: block;
@@ -96,12 +58,8 @@
       border: 1px solid #475569;
       background: #0f172a;
       color: #fff;
-      margin-bottom: 10px;
       outline: none;
-    }
-
-    input:focus, select:focus {
-      border-color: #22c55e;
+      margin-bottom: 10px;
     }
 
     .button {
@@ -117,31 +75,193 @@
       margin-top: 8px;
     }
 
-    .button:hover {
-      background: #16a34a;
+    .button:hover { background: #16a34a; }
+
+    .button.secondary { background: #f59e0b; color: #111827; }
+    .button.danger { background: #ef4444; color: #fff; }
+
+    .robot-area {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .robot {
+      width: 180px;
+      height: 230px;
+      position: relative;
+      margin: 0 auto;
+      animation: dance 1.2s infinite ease-in-out;
+      transform-origin: center bottom;
+    }
+
+    .robot.shake {
+      animation: dance 0.45s infinite ease-in-out;
+    }
+
+    .head {
+      width: 110px;
+      height: 90px;
+      background: linear-gradient(180deg, #cbd5e1, #94a3b8);
+      border: 5px solid #e2e8f0;
+      border-radius: 22px;
+      position: absolute;
+      top: 0;
+      left: 35px;
+      box-shadow: inset 0 -8px 0 rgba(0,0,0,0.12);
+    }
+
+    .antenna {
+      width: 6px;
+      height: 28px;
+      background: #e2e8f0;
+      position: absolute;
+      top: -26px;
+      left: 52px;
+      border-radius: 999px;
+    }
+
+    .antenna::after {
+      content: "";
+      width: 16px;
+      height: 16px;
+      background: #22c55e;
+      position: absolute;
+      top: -10px;
+      left: -5px;
+      border-radius: 50%;
+      box-shadow: 0 0 15px #22c55e;
+    }
+
+    .eyes {
+      display: flex;
+      justify-content: space-between;
+      width: 54px;
+      position: absolute;
+      top: 28px;
+      left: 27px;
+    }
+
+    .eye {
+      width: 14px;
+      height: 14px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: blink 3s infinite;
+      box-shadow: 0 0 10px #22c55e;
+    }
+
+    .mouth {
+      width: 36px;
+      height: 10px;
+      border-radius: 999px;
+      background: #0f172a;
+      position: absolute;
+      bottom: 18px;
+      left: 37px;
+    }
+
+    .body {
+      width: 130px;
+      height: 100px;
+      background: linear-gradient(180deg, #e2e8f0, #94a3b8);
+      border: 5px solid #cbd5e1;
+      border-radius: 24px;
+      position: absolute;
+      top: 92px;
+      left: 25px;
+    }
+
+    .screen {
+      width: 82px;
+      height: 36px;
+      background: #0f172a;
+      border: 3px solid #22c55e;
+      border-radius: 10px;
+      position: absolute;
+      top: 18px;
+      left: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #22c55e;
+      font-weight: bold;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .arm {
+      width: 18px;
+      height: 74px;
+      background: linear-gradient(180deg, #cbd5e1, #94a3b8);
+      border: 4px solid #e2e8f0;
+      border-radius: 999px;
+      position: absolute;
+      top: 104px;
+      animation: armMove 1.2s infinite ease-in-out;
+      transform-origin: top center;
+    }
+
+    .arm.left { left: 6px; }
+    .arm.right { right: 6px; animation-delay: 0.2s; }
+
+    .leg {
+      width: 20px;
+      height: 60px;
+      background: linear-gradient(180deg, #cbd5e1, #94a3b8);
+      border: 4px solid #e2e8f0;
+      border-radius: 999px;
+      position: absolute;
+      top: 184px;
+      animation: legMove 1.2s infinite ease-in-out;
+      transform-origin: top center;
+    }
+
+    .leg.left { left: 48px; }
+    .leg.right { right: 48px; animation-delay: 0.2s; }
+
+    .foot {
+      width: 34px;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      position: absolute;
+      top: 54px;
+      left: -7px;
+    }
+
+    .robot-message {
+      margin-top: 14px;
+      background: #0f172a;
+      border-left: 5px solid #22c55e;
+      border-radius: 14px;
+      padding: 14px;
+      color: #e2e8f0;
+      line-height: 1.6;
+      min-height: 80px;
     }
 
     .timer-box {
       text-align: center;
-      margin-top: 18px;
-      padding: 20px;
+      padding: 18px;
       background: #0b1220;
-      border-radius: 16px;
       border: 1px solid #334155;
+      border-radius: 18px;
+      margin-top: 18px;
     }
 
     .exercise-name {
       font-size: 1.8rem;
       color: #22c55e;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       font-weight: bold;
     }
 
     .countdown {
       font-size: 4rem;
       font-weight: bold;
-      color: #fff;
-      margin: 10px 0;
+      margin: 8px 0;
     }
 
     .progress-wrap {
@@ -174,22 +294,11 @@
       padding: 16px;
     }
 
-    .workout-card h3 {
-      color: #22c55e;
-      margin-bottom: 10px;
-      font-size: 1.2rem;
-    }
+    .workout-card h3 { color: #22c55e; margin-bottom: 10px; }
 
-    .workout-card p, .workout-card ul {
-      color: #e2e8f0;
-      line-height: 1.6;
-      font-size: 0.98rem;
-    }
+    .workout-card p, .workout-card ul { color: #e2e8f0; line-height: 1.6; }
 
-    .workout-card ul {
-      padding-left: 20px;
-      margin-top: 8px;
-    }
+    .workout-card ul { padding-left: 20px; margin-top: 8px; }
 
     .stats {
       display: grid;
@@ -206,51 +315,54 @@
       padding: 16px;
     }
 
-    .stat h4 {
-      color: #22c55e;
-      margin-bottom: 8px;
-    }
-
-    .stat p {
-      font-size: 1.4rem;
-      font-weight: bold;
-    }
+    .stat h4 { color: #22c55e; margin-bottom: 8px; }
+    .stat p { font-size: 1.4rem; font-weight: bold; }
 
     .hidden { display: none; }
 
-    @media (max-width: 850px) {
-      .grid, .workout-grid, .stats {
-        grid-template-columns: 1fr;
-      }
+    @keyframes dance {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-4px) rotate(-2deg); }
+      50% { transform: translateY(0) rotate(0deg); }
+      75% { transform: translateY(-4px) rotate(2deg); }
+    }
 
-      .countdown {
-        font-size: 3rem;
-      }
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      94% { transform: scaleY(0.1); }
+      96% { transform: scaleY(1); }
+    }
 
-      .header h1 {
-        font-size: 1.8rem;
-      }
+    @keyframes armMove {
+      0%, 100% { transform: rotate(12deg); }
+      50% { transform: rotate(-18deg); }
+    }
+
+    @keyframes legMove {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(12deg); }
+    }
+
+    @media (max-width: 900px) {
+      .grid, .workout-grid, .stats { grid-template-columns: 1fr; }
+      .countdown { font-size: 3rem; }
+      .header h1 { font-size: 1.8rem; }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <h1>🤖 Fitness Coach Robot</h1>
-      <p>45-second strict workout sessions for arms, legs, and stomach</p>
-    </div>
-
-    <div class="robot-box" id="robotMessage">
-      <h3>ROBOT COACH:</h3>
-      <p>State your goal. Choose a workout. Press start. No excuses. I will guide you through every move.</p>
+      <h1>🤖 Fitness Robot Coach</h1>
+      <p>45-second arms, legs, and stomach workouts with a dancing robot coach</p>
     </div>
 
     <div class="grid">
       <div class="card">
-        <h2>Your Setup</h2>
+        <h2>Setup</h2>
 
-        <label for="goal">Fitness goal</label>
-        <input id="goal" type="text" placeholder="e.g. lose weight, get stronger" />
+        <label for="goal">Your goal</label>
+        <input id="goal" type="text" placeholder="e.g. get stronger, lose weight" />
 
         <label for="workoutType">Workout type</label>
         <select id="workoutType" onchange="showWorkoutInfo()">
@@ -259,22 +371,42 @@
           <option value="stomach">Stomach</option>
         </select>
 
-        <button class="button" onclick="startWorkout()">Start Workout</button>
-        <button class="button" onclick="pauseWorkout()" style="margin-top:10px;background:#f59e0b;color:#111827;">Pause</button>
-        <button class="button" onclick="nextWorkout()" style="margin-top:10px;background:#ef4444;color:white;">Next Workout</button>
+        <button class="button" onclick="startWorkout()">Start Workout + Music</button>
+        <button class="button secondary" onclick="pauseWorkout()">Pause / Resume</button>
+        <button class="button danger" onclick="nextWorkout()">Next Workout</button>
       </div>
 
       <div class="card">
-        <h2>Workout Meaning</h2>
-        <div id="workoutInfo" style="color:#e2e8f0; line-height:1.7;"></div>
+        <h2>Robot Coach</h2>
+        <div class="robot-area">
+          <div class="robot" id="robot">
+            <div class="head">
+              <div class="antenna"></div>
+              <div class="eyes">
+                <div class="eye"></div>
+                <div class="eye"></div>
+              </div>
+              <div class="mouth"></div>
+            </div>
+            <div class="arm left"></div>
+            <div class="arm right"></div>
+            <div class="body">
+              <div class="screen" id="robotScreen">READY</div>
+            </div>
+            <div class="leg left"><div class="foot"></div></div>
+            <div class="leg right"><div class="foot"></div></div>
+          </div>
+        </div>
+        <div class="robot-message" id="robotMessage">
+          Robot coach ready. Pick a workout and begin.
+        </div>
       </div>
     </div>
 
     <div class="timer-box">
       <div class="exercise-name" id="exerciseName">Ready</div>
       <div class="countdown" id="countdown">45</div>
-      <div id="timerStatus" style="color:#cbd5e1; font-size:1rem;">Press start to begin.</div>
-
+      <div id="timerStatus" style="color:#cbd5e1;">Press start to begin.</div>
       <div class="progress-wrap">
         <div class="progress-bar" id="progressBar"></div>
       </div>
@@ -283,206 +415,7 @@
     <div class="workout-grid">
       <div class="workout-card">
         <h3>Arms</h3>
-        <p><strong>Meaning:</strong> Exercises that build your upper body strength.</p>
+        <p><strong>Meaning:</strong> Upper body strength.</p>
         <ul>
-          <li>Push-ups: chest, arms, shoulders</li>
-          <li>Bicep curls: front of arms</li>
-          <li>Tricep dips: back of arms</li>
-          <li>Arm circles: shoulder movement</li>
-        </ul>
-      </div>
-
-      <div class="workout-card">
-        <h3>Legs</h3>
-        <p><strong>Meaning:</strong> Exercises that strengthen your lower body.</p>
-        <ul>
-          <li>Squats: thighs, glutes</li>
-          <li>Lunges: legs, balance</li>
-          <li>Calf raises: lower legs</li>
-          <li>Step-ups: strength and control</li>
-        </ul>
-      </div>
-
-      <div class="workout-card">
-        <h3>Stomach</h3>
-        <p><strong>Meaning:</strong> Core exercises that train your abs.</p>
-        <ul>
-          <li>Crunches: upper abs</li>
-          <li>Leg raises: lower abs</li>
-          <li>Plank: full core</li>
-          <li>Bicycle crunches: side abs</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="stats hidden" id="stats">
-      <div class="stat">
-        <h4>Sessions</h4>
-        <p id="sessionCount">0</p>
-      </div>
-      <div class="stat">
-        <h4>Workouts Done</h4>
-        <p id="workoutsDone">0</p>
-      </div>
-      <div class="stat">
-        <h4>Current Streak</h4>
-        <p id="streakCount">0</p>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const workoutData = [
-      {
-        name: "Arms",
-        message: "ARMS: Keep your elbows tight. Do the movement slowly. Control matters. Do not swing.",
-        info: `
-          <strong>Arms workout meaning:</strong><br>
-          Push-ups build chest and arm strength.<br>
-          Bicep curls work the front of your arms.<br>
-          Tricep dips work the back of your arms.<br>
-          Arm circles warm up your shoulders.
-        `
-      },
-      {
-        name: "Legs",
-        message: "LEGS: Stay low. Keep your back straight. Push through your heels. Do not rush.",
-        info: `
-          <strong>Legs workout meaning:</strong><br>
-          Squats build thighs and glutes.<br>
-          Lunges improve strength and balance.<br>
-          Calf raises train your lower legs.<br>
-          Step-ups improve control and endurance.
-        `
-      },
-      {
-        name: "Stomach",
-        message: "STOMACH: Tighten your core. Breathe properly. No lazy reps. Stay focused.",
-        info: `
-          <strong>Stomach workout meaning:</strong><br>
-          Crunches train your upper abs.<br>
-          Leg raises target lower abs.<br>
-          Plank builds full core strength.<br>
-          Bicycle crunches hit your side abs.
-        `
-      }
-    ];
-
-    let currentWorkout = 0;
-    let timer = null;
-    let timeLeft = 45;
-    let paused = false;
-    let sessionCount = 0;
-    let workoutsDone = 0;
-    let streakCount = 1;
-
-    function showWorkoutInfo() {
-      const type = document.getElementById("workoutType").value;
-      const found = workoutData.find(w => w.name.toLowerCase() === type);
-      document.getElementById("workoutInfo").innerHTML = found.info;
-      document.getElementById("robotMessage").innerHTML = `
-        <h3>ROBOT COACH:</h3>
-        <p>${found.message}</p>
-      `;
-      document.getElementById("exerciseName").textContent = found.name;
-      document.getElementById("countdown").textContent = "45";
-      document.getElementById("progressBar").style.width = "0%";
-      timeLeft = 45;
-    }
-
-    function startWorkout() {
-      const goal = document.getElementById("goal").value.trim();
-      if (!goal) {
-        alert("Enter your fitness goal first.");
-        return;
-      }
-
-      clearInterval(timer);
-      sessionCount++;
-      workoutsDone = 0;
-      currentWorkout = 0;
-      paused = false;
-      timeLeft = 45;
-
-      document.getElementById("stats").classList.remove("hidden");
-      document.getElementById("sessionCount").textContent = sessionCount;
-      document.getElementById("workoutsDone").textContent = workoutsDone;
-      document.getElementById("streakCount").textContent = streakCount;
-
-      runWorkout();
-    }
-
-    function runWorkout() {
-      const workout = workoutData[currentWorkout];
-      document.getElementById("exerciseName").textContent = workout.name;
-      document.getElementById("robotMessage").innerHTML = `
-        <h3>ROBOT COACH:</h3>
-        <p>${workout.message}</p>
-      `;
-      document.getElementById("workoutInfo").innerHTML = workout.info;
-
-      timeLeft = 45;
-      document.getElementById("countdown").textContent = timeLeft;
-      document.getElementById("timerStatus").textContent = "Workout started. Move now.";
-
-      clearInterval(timer);
-      timer = setInterval(() => {
-        if (!paused) {
-          timeLeft--;
-          document.getElementById("countdown").textContent = timeLeft;
-          const progress = ((45 - timeLeft) / 45) * 100;
-          document.getElementById("progressBar").style.width = progress + "%";
-
-          if (timeLeft <= 0) {
-            clearInterval(timer);
-            workoutsDone++;
-            document.getElementById("workoutsDone").textContent = workoutsDone;
-
-            if (currentWorkout < workoutData.length - 1) {
-              document.getElementById("timerStatus").textContent = "Workout complete. Moving to the next one.";
-              currentWorkout++;
-              setTimeout(runWorkout, 1500);
-            } else {
-              document.getElementById("exerciseName").textContent = "Complete";
-              document.getElementById("robotMessage").innerHTML = `
-                <h3>ROBOT COACH:</h3>
-                <p>Workout finished. Good work. You followed instructions. Rest now, then repeat tomorrow.</p>
-              `;
-              document.getElementById("timerStatus").textContent = "All 3 workouts done.";
-              document.getElementById("progressBar").style.width = "100%";
-            }
-          }
-        }
-      }, 1000);
-    }
-
-    function pauseWorkout() {
-      paused = !paused;
-      document.getElementById("timerStatus").textContent = paused ? "Paused." : "Resumed. Continue.";
-      document.getElementById("robotMessage").innerHTML = paused
-        ? "<h3>ROBOT COACH:</h3><p>Paused. Do not stay paused for long.</p>"
-        : "<h3>ROBOT COACH:</h3><p>Resume now. Keep moving.</p>";
-    }
-
-    function nextWorkout() {
-      clearInterval(timer);
-      workoutsDone++;
-      document.getElementById("workoutsDone").textContent = workoutsDone;
-
-      if (currentWorkout < workoutData.length - 1) {
-        currentWorkout++;
-        runWorkout();
-      } else {
-        document.getElementById("exerciseName").textContent = "Complete";
-        document.getElementById("robotMessage").innerHTML = `
-          <h3>ROBOT COACH:</h3>
-          <p>Workout finished. You stopped early. Next time, finish the full session.</p>
-        `;
-        document.getElementById("timerStatus").textContent = "Session ended.";
-      }
-    }
-
-    showWorkoutInfo();
-  </script>
-</body>
-</html>
+          <li>Push-ups: chest and arms</li>
+          <
