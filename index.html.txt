@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitness Accountability Coach AI</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #222;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.25);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .header h1 {
+      color: #5b5bd6;
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      color: #666;
+      font-size: 1.05rem;
+    }
+
+    .coach-box {
+      background: #f7f8fc;
+      border-left: 5px solid #5b5bd6;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .coach-box h3 {
+      color: #5b5bd6;
+      margin-bottom: 10px;
+    }
+
+    .coach-box p {
+      line-height: 1.6;
+      font-size: 1rem;
+      color: #333;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: #f9fafc;
+      border: 1px solid #e6e8f0;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1.8px solid #d7dbe7;
+      border-radius: 10px;
+      font-size: 1rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #5b5bd6;
+    }
+
+    .button {
+      width: 100%;
+      background: #5b5bd6;
+      color: #fff;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 8px;
+    }
+
+    .button:hover {
+      background: #4a4ac2;
+    }
+
+    .workout-section {
+      margin-top: 26px;
+    }
+
+    .workout-section h2 {
+      color: #5b5bd6;
+      margin-bottom: 14px;
+      font-size: 1.4rem;
+    }
+
+    .workout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .workout-card {
+      background: #f9fafc;
+      border: 1px solid #e6e8f0;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .workout-card h3 {
+      margin-bottom: 12px;
+      color: #333;
+    }
+
+    .workout-card ul {
+      padding-left: 18px;
+      line-height: 1.7;
+      color: #444;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      text-align: center;
+      background: #f7f8fc;
+      padding: 16px;
+      border-radius: 12px;
+    }
+
+    .stat h4 {
+      color: #5b5bd6;
+      margin-bottom: 8px;
+    }
+
+    .stat p {
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 800px) {
+      .grid, .workout-grid, .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        padding: 18px;
+      }
+
+      .header h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>💪 Fitness Accountability Coach</h1>
+      <p>Your personal AI coach for workouts, motivation, and consistency</p>
+    </div>
+
+    <div class="coach-box" id="coachMessage">
+      <h3>🎯 Welcome!</h3>
+      <p>Enter your fitness goal and today's workout, then I’ll give you personalized accountability advice and a workout plan for arms, legs, or stomach.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <label for="goal">Fitness goal</label>
+        <input id="goal" type="text" placeholder="e.g. Lose weight, build muscle, get stronger" />
+
+        <label for="activity">What did you do today?</label>
+        <input id="activity" type="text" placeholder="e.g. 20 pushups, 30 min walk, 1 hour workout" />
+
+        <label for="intensity">Intensity</label>
+        <select id="intensity">
+          <option value="light">Light</option>
+          <option value="moderate">Moderate</option>
+          <option value="hard">Hard</option>
+        </select>
+
+        <label for="feeling">How do you feel?</label>
+        <select id="feeling">
+          <option value="energized">Energized</option>
+          <option value="motivated">Motivated</option>
+          <option value="okay">Okay</option>
+          <option value="tired">Tired</option>
+        </select>
+
+        <button class="button" onclick="getCoachAdvice()">Get Coach Advice</button>
+      </div>
+
+      <div class="card">
+        <label for="workoutType">Choose workout focus</label>
+        <select id="workoutType" onchange="showWorkoutPlan()">
+          <option value="arms">Arms</option>
+          <option value="legs">Legs</option>
+          <option value="stomach">Stomach</option>
+        </select>
+
+        <div id="workoutPlan" style="margin-top: 10px; line-height: 1.7;"></div>
+      </div>
+    </div>
+
+    <div class="workout-section">
+      <h2>Workout Plans</h2>
+      <div class="workout-grid">
+        <div class="workout-card">
+          <h3>Arms</h3>
+          <ul>
+            <li>10 push-ups</li>
+            <li>12 bicep curls</li>
+            <li>10 tricep dips</li>
+            <li>15 shoulder presses</li>
+            <li>3 rounds total</li>
+          </ul>
+        </div>
+
+        <div class="workout-card">
+          <h3>Legs</h3>
+          <ul>
+            <li>15 squats</li>
+            <li>10 lunges each leg</li>
+            <li>20 calf raises</li>
+            <li>12 step-ups each leg</li>
+            <li>3 rounds total</li>
+          </ul>
+        </div>
+
+        <div class="workout-card">
+          <h3>Stomach</h3>
+          <ul>
+            <li>20 crunches</li>
+            <li>15 leg raises</li>
+            <li>30-second plank</li>
+            <li>20 bicycle crunches</li>
+            <li>3 rounds total</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats hidden" id="stats">
+      <div class="stat">
+        <h4>Days Active</h4>
+        <p id="daysActive">0</p>
+      </div>
+      <div class="stat">
+        <h4>Activities</h4>
+        <p id="totalActivities">0</p>
+      </div>
+      <div class="stat">
+        <h4>Streak</h4>
+        <p id="currentStreak">0</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let daysActive = 0;
+    let totalActivities = 0;
+    let currentStreak = 0;
+    let lastActivityDate = null;
+
+    function showWorkoutPlan() {
+      const workoutType = document.getElementById("workoutType").value;
+      const plan = document.getElementById("workoutPlan");
+
+      const plans = {
+        arms: `
+          <strong>Arms workout:</strong><br>
+          • 10 push-ups<br>
+          • 12 bicep curls<br>
+          • 10 tricep dips<br>
+          • 15 shoulder presses<br>
+          • Repeat 3 rounds
+        `,
+        legs: `
+          <strong>Legs workout:</strong><br>
+          • 15 squats<br>
+          • 10 lunges each leg<br>
+          • 20 calf raises<br>
+          • 12 step-ups each leg<br>
+          • Repeat 3 rounds
+        `,
+        stomach: `
+          <strong>Stomach workout:</strong><br>
+          • 20 crunches<br>
+          • 15 leg raises<br>
+          • 30-second plank<br>
+          • 20 bicycle crunches<br>
+          • Repeat 3 rounds
+        `
+      };
+
+      plan.innerHTML = plans[workoutType];
+    }
+
+    function getCoachAdvice() {
+      const goal = document.getElementById("goal").value.trim();
+      const activity = document.getElementById("activity").value.trim();
+      const intensity = document.getElementById("intensity").value;
+      const feeling = document.getElementById("feeling").value;
+
+      if (!goal || !activity) {
+        alert("Please fill in your goal and today's activity.");
+        return;
+      }
+
+      daysActive++;
+      totalActivities++;
+
+      const today = new Date().toISOString().split("T")[0];
+      if (lastActivityDate === today) {
+      } else if (
+        lastActivityDate === null ||
+        today === new Date(new Date(lastActivityDate).getTime() + 86400000).toISOString().split("T")[0]
+      ) {
+        currentStreak++;
+      } else {
+        currentStreak = 1;
+      }
+      lastActivityDate = today;
+
+      document.getElementById("daysActive").textContent = daysActive;
+      document.getElementById("totalActivities").textContent = totalActivities;
+      document.getElementById("currentStreak").textContent = currentStreak;
+      document.getElementById("stats").classList.remove("hidden");
+
+      let advice = "";
+      if (intensity === "hard") {
+        advice = "🔥 Amazing work. You pushed hard today, so make recovery a priority.";
+      } else if (intensity === "moderate") {
+        advice = "💪 Great consistency. Moderate training is excellent for long-term progress.";
+      } else {
+        advice = "✨ Light activity still counts. Showing up is how real progress starts.";
+      }
+
+      let mood = "";
+      if (feeling === "energized") {
+        mood = "⚡ Use that energy to stay consistent tomorrow too.";
+      } else if (feeling === "motivated") {
+        mood = "🎯 Motivation is strong today. Put it to work and keep the streak going.";
+      } else if (feeling === "okay") {
+        mood = "👍 Being steady matters more than being perfect.";
+      } else {
+        mood = "💙 Tired days happen. Rest, reset, and come back stronger.";
+      }
+
+      let goalAdvice = "";
+      const g = goal.toLowerCase();
+      if (g.includes("lose") || g.includes("weight")) {
+        goalAdvice = "🎯 Keep focusing on consistency, movement, and healthy habits.";
+      } else if (g.includes("build") || g.includes("muscle")) {
+        goalAdvice = "💪 Muscle grows with repeated effort, good food, and rest.";
+      } else if (g.includes("run") || g.includes("cardio")) {
+        goalAdvice = "🏃 Cardio improves one session at a time. Keep building endurance.";
+      } else {
+        goalAdvice = "🌟 Every workout is progress toward a healthier you.";
+      }
+
+      document.getElementById("coachMessage").innerHTML = `
+        <h3>🎯 Your Coach Says:</h3>
+        <p>${advice}<br><br>${mood}<br><br>${goalAdvice}<br><br><strong>Streak: ${currentStreak} days</strong></p>
+      `;
+    }
+
+    showWorkoutPlan();
+  </script>
+</body>
+</html>
